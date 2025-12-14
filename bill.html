@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body onload="window.print()">
+    <script src="js/auth.js"></script>
+    <script src="js/tables.js"></script>
+    <script>
+        guard();
+        initTables();
+    </script>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="orders.html">Orders</a>
+        <a href="menu.html">Menu</a>
+        <a href="kitchen.html">Kitchen</a>
+        <a href="history.html">History</a>
+        <a href="reports.html">Reports</a>
+        <a href="bill.html">Bill</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="b"></div>
+    </div>
+    <script>
+        let o = JSON.parse(localStorage.lastBill || "null");
+        if (o) {
+            let h = o.tax / 2;
+            b.innerHTML = `<h2>Receipt</h2>
+ ${o.items
+                    .map((i) => i.name + " x" + i.qty + " ₹" + i.price * i.qty)
+                    .join("<br>")}
+ <hr>Subtotal ₹${o.subtotal}<br>Discount ₹${o.discount}<br>
+ CGST ₹${h.toFixed(2)}<br>SGST ₹${h.toFixed(2)}<br>
+ <b>Total ₹${o.total}</b>`;
+        }
+    </script>
+</body>
+
+</html>
